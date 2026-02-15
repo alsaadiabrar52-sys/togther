@@ -18,3 +18,6 @@ class CurrentUserNotifier extends Notifier<UserModel?> {
 
 /// Set to true after login to show welcome overlay on HomePage.
 final showWelcomeNotifier = ValueNotifier<bool>(false);
+
+/// Set to true when user chooses to browse as guest (Skip login).
+final isGuestNotifier = ValueNotifier<bool>(false);

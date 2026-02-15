@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:chemistry_initiative/features/bookmark/data/bookmark_provider.dart';
 import 'package:chemistry_initiative/features/home/presentation/pages/home_page.dart';
 
@@ -52,11 +53,12 @@ class QuestionPage extends ConsumerWidget {
                     Text(
                       "هل تساءلت يوماً لماذا تتلألأ السماء بألوان الشفق القطبي؟",
                       textAlign: TextAlign.right,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
                         color: darkBrown,
-                        fontFamily: 'Cairo',
+                        fontStyle: GoogleFonts.cairo().fontStyle,
+                        fontFamily: GoogleFonts.cairo().fontFamily,
                       ),
                     ),
 

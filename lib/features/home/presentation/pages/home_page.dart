@@ -5,6 +5,8 @@ import 'package:chemistry_initiative/features/discovery/presentation/pages/quest
 import 'package:chemistry_initiative/features/search/presentation/pages/search_screen.dart';
 import 'package:chemistry_initiative/features/bookmark/presentation/pages/bookmark_screen.dart';
 import 'package:chemistry_initiative/features/profile/presentation/pages/profile_screen.dart';
+import 'package:chemistry_initiative/features/lab/presentation/pages/lab_landing_page.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class HomePage extends ConsumerStatefulWidget {
   final bool showWelcome;
@@ -50,28 +52,54 @@ class _HomePageState extends ConsumerState<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFF0D1B2A),
       body: _getPage(_currentIndex),
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _currentIndex,
-        type: BottomNavigationBarType.fixed,
-        backgroundColor: const Color(0xFFF9F4EA),
-        selectedItemColor: const Color(0xFFC47457),
-        unselectedItemColor: const Color(0xFF9C9E80),
-        onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Search'),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.bookmark),
-            label: 'Bookmark',
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          color: const Color(0xFF1A1A2E),
+          border: Border(
+            top: BorderSide(
+              color: const Color(0xFF00D9FF).withValues(alpha: 0.1),
+              width: 1,
+            ),
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
-        ],
+        ),
+        child: BottomNavigationBar(
+          currentIndex: _currentIndex,
+          type: BottomNavigationBarType.fixed,
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          selectedItemColor: const Color(0xFF00D9FF),
+          unselectedItemColor: Colors.white30,
+          selectedLabelStyle: GoogleFonts.cairo(
+            fontWeight: FontWeight.bold,
+            fontSize: 12,
+          ),
+          unselectedLabelStyle: GoogleFonts.cairo(fontSize: 11),
+          onTap: (index) {
+            setState(() {
+              _currentIndex = index;
+            });
+          },
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.home_rounded),
+              label: 'الرئيسية',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.search_rounded),
+              label: 'البحث',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.bookmark_rounded),
+              label: 'المفضلة',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.person_rounded),
+              label: 'حسابي',
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -117,10 +145,6 @@ class _HomePageState extends ConsumerState<HomePage> {
       },
     ];
 
-    const darkBrown = Color(0xFF5A3E2B);
-    const softBrown = Color(0xFF8C6B4F);
-    const lightBackground = Color(0xFFEDE6D9);
-
     return SafeArea(
       child: Stack(
         children: [
@@ -129,32 +153,63 @@ class _HomePageState extends ConsumerState<HomePage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // Header
                 Row(
                   children: [
-                    CircleAvatar(
-                      radius: 20,
-                      backgroundColor: softBrown,
-                      child: const Icon(Icons.person, color: Colors.white),
-                    ),
-                    const SizedBox(width: 12),
-                    Text(
-                      'مرحبا ${user?.name ?? 'مستخدم'}',
-                      style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w600,
-                        color: darkBrown,
+                    Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFF00D9FF), Color(0xFF7B2FFF)],
+                        ),
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: const Color(
+                              0xFF00D9FF,
+                            ).withValues(alpha: 0.3),
+                            blurRadius: 12,
+                          ),
+                        ],
+                      ),
+                      child: const Icon(
+                        Icons.person_rounded,
+                        color: Colors.white,
+                        size: 18,
                       ),
                     ),
+                    const SizedBox(width: 12),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'مرحبا ${user?.name ?? 'مستخدم'} 👋',
+                          style: GoogleFonts.cairo(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
+                        ),
+                        Text(
+                          'هيا نستكشف عالم الكيمياء!',
+                          style: GoogleFonts.cairo(
+                            fontSize: 12,
+                            color: Colors.white38,
+                          ),
+                        ),
+                      ],
+                    ),
                     const Spacer(),
-                  
                   ],
                 ),
 
-                const SizedBox(height: 35),
+                const SizedBox(height: 25),
+
+                // Hero Banner
                 Stack(
                   children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(20),
                       child: Image.asset(
                         'assets/images/Aurora Boreal Aesthetic _ Travel Inspo & Dream Destinations.jpg',
                         height: 180,
@@ -162,56 +217,69 @@ class _HomePageState extends ConsumerState<HomePage> {
                         fit: BoxFit.cover,
                       ),
                     ),
+                    // Dark overlay gradient
+                    Positioned.fill(
+                      child: Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(20),
+                          gradient: const LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [Colors.transparent, Colors.black87],
+                          ),
+                        ),
+                      ),
+                    ),
                     Positioned(
                       left: 16,
                       bottom: 16,
+                      right: 16,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
+                          Text(
                             'ظاهرة الشفق القطبي',
-                            style: TextStyle(
+                            style: GoogleFonts.cairo(
                               color: Colors.white,
-                              fontSize: 30,
+                              fontSize: 24,
                               fontWeight: FontWeight.bold,
-                              shadows: [
-                                Shadow(
-                                  blurRadius: 4,
-                                  color: Colors.black54,
-                                  offset: Offset(1, 1),
-                                ),
-                              ],
                             ),
                           ),
-                          const SizedBox(height: 6),
-                          ElevatedButton(
-                            onPressed: () {
+                          const SizedBox(height: 8),
+                          GestureDetector(
+                            onTap: () {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
                                   builder: (context) => QuestionPage(
-                                    image: 'assets/images/Aurora Boreal Aesthetic _ Travel Inspo & Dream Destinations.jpg',
+                                    image:
+                                        'assets/images/Aurora Boreal Aesthetic _ Travel Inspo & Dream Destinations.jpg',
                                     title: 'ظاهرة الشفق القطبي',
                                   ),
                                 ),
                               );
                             },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: softBrown,
+                            child: Container(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 18,
-                                vertical: 10,
+                                vertical: 8,
                               ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(8),
+                              decoration: BoxDecoration(
+                                gradient: const LinearGradient(
+                                  colors: [
+                                    Color(0xFF00D9FF),
+                                    Color(0xFF0077B6),
+                                  ],
+                                ),
+                                borderRadius: BorderRadius.circular(12),
                               ),
-                            ),
-                            child: const Text(
-                              'استكشف أكثر',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 14,
-                                fontWeight: FontWeight.bold,
+                              child: Text(
+                                'استكشف أكثر',
+                                style: GoogleFonts.cairo(
+                                  color: Colors.white,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
                             ),
                           ),
@@ -220,73 +288,178 @@ class _HomePageState extends ConsumerState<HomePage> {
                     ),
                   ],
                 ),
+
                 const SizedBox(height: 25),
 
-                const Text(
-                  'مستوى تقدمك',
-                  style: TextStyle(
-                    fontSize: 18,
+                // Progress
+                Text(
+                  '📊 مستوى تقدمك',
+                  style: GoogleFonts.cairo(
+                    fontSize: 16,
                     fontWeight: FontWeight.bold,
-                    color: darkBrown,
+                    color: Colors.white70,
                   ),
                 ),
                 const SizedBox(height: 8),
-                Stack(
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
-                      child: LinearProgressIndicator(
-                        value: progressValue,
-                        minHeight: 20,
-                        backgroundColor: lightBackground,
-                        color: darkBrown,
-                      ),
-                    ),
-                    Positioned.fill(
-                      child: Center(
-                        child: Text(
-                          '${(progressValue * 100).toInt()}%',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
+                Container(
+                  padding: const EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    color: Colors.white.withValues(alpha: 0.06),
+                  ),
+                  child: Stack(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: LinearProgressIndicator(
+                          value: progressValue,
+                          minHeight: 22,
+                          backgroundColor: Colors.transparent,
+                          valueColor: const AlwaysStoppedAnimation<Color>(
+                            Color(0xFF00D9FF),
                           ),
                         ),
                       ),
-                    ),
-                  ],
+                      Positioned.fill(
+                        child: Center(
+                          child: Text(
+                            '${(progressValue * 100).toInt()}%',
+                            style: GoogleFonts.cairo(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
+
+                const SizedBox(height: 25),
+
+                // Virtual Lab Card
+                GestureDetector(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const LabLandingPage(),
+                      ),
+                    );
+                  },
+                  child: Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(22),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFF00D9FF), Color(0xFF7B2FFF)],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                      borderRadius: BorderRadius.circular(22),
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0xFF00D9FF).withValues(alpha: 0.3),
+                          blurRadius: 20,
+                          offset: const Offset(0, 8),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.2),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Text(
+                            '⚗️',
+                            style: TextStyle(fontSize: 28),
+                          ),
+                        ),
+                        const SizedBox(width: 18),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'المختبر الافتراضي',
+                                style: GoogleFonts.cairo(
+                                  color: Colors.white,
+                                  fontSize: 19,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(height: 3),
+                              Text(
+                                'استكشف التفاعلات الكيميائية! 🔬',
+                                style: GoogleFonts.cairo(
+                                  color: Colors.white.withValues(alpha: 0.8),
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Icon(
+                          Icons.arrow_forward_ios_rounded,
+                          color: Colors.white70,
+                          size: 18,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
                 const SizedBox(height: 30),
 
-                sectionTitle('الطبيعة', darkBrown),
-                horizontalList(natureCards, darkBrown),
+                _sectionTitle('🌿 الطبيعة'),
+                _horizontalList(natureCards),
 
-                const SizedBox(height: 16),
-                sectionTitle('الماء والهواء', darkBrown),
-                horizontalList(waterCards, darkBrown),
+                const SizedBox(height: 20),
+                _sectionTitle('💧 الماء والهواء'),
+                _horizontalList(waterCards),
 
-                const SizedBox(height: 16),
-                sectionTitle('الحياة اليومية', darkBrown),
-                horizontalList(dailyCards, darkBrown),
+                const SizedBox(height: 20),
+                _sectionTitle('🏠 الحياة اليومية'),
+                _horizontalList(dailyCards),
               ],
             ),
           ),
           if (_showWelcome)
             Positioned.fill(
               child: Container(
-                color: Colors.black45,
+                color: Colors.black54,
                 child: Center(
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 24, vertical: 16),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(12),
+                      horizontal: 28,
+                      vertical: 20,
                     ),
-                    child: const Text(
-                      'أهلاً بك في عجائب الكيمياء',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          fontSize: 20, fontWeight: FontWeight.bold),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF1A1A2E),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: const Color(0xFF00D9FF).withValues(alpha: 0.2),
+                      ),
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Text('🎉', style: TextStyle(fontSize: 40)),
+                        const SizedBox(height: 10),
+                        Text(
+                          'أهلاً بك في عجائب الكيمياء',
+                          textAlign: TextAlign.center,
+                          style: GoogleFonts.cairo(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -297,21 +470,21 @@ class _HomePageState extends ConsumerState<HomePage> {
     );
   }
 
-  Widget sectionTitle(String title, Color color) {
+  Widget _sectionTitle(String title) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: const EdgeInsets.only(bottom: 10),
       child: Text(
         title,
-        style: TextStyle(
-          fontSize: 18,
+        style: GoogleFonts.cairo(
+          fontSize: 17,
           fontWeight: FontWeight.bold,
-          color: color,
+          color: Colors.white70,
         ),
       ),
     );
   }
 
-  Widget horizontalList(List<Map<String, String>> cards, Color textColor) {
+  Widget _horizontalList(List<Map<String, String>> cards) {
     return SizedBox(
       height: 180,
       child: ListView.builder(
@@ -332,37 +505,37 @@ class _HomePageState extends ConsumerState<HomePage> {
               );
             },
             child: Container(
-              width: 140,
-              margin: const EdgeInsets.only(right: 12),
+              width: 145,
+              margin: const EdgeInsets.only(left: 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Expanded(
                     child: Container(
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(18),
                         image: DecorationImage(
                           image: AssetImage(card['image']!),
                           fit: BoxFit.cover,
                         ),
-                        boxShadow: const [
+                        boxShadow: [
                           BoxShadow(
-                            color: Color.fromARGB(80, 0, 0, 0),
-                            blurRadius: 4,
-                            offset: Offset(2, 2),
+                            color: Colors.black.withValues(alpha: 0.4),
+                            blurRadius: 10,
+                            offset: const Offset(0, 4),
                           ),
                         ],
                       ),
                     ),
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 8),
                   Text(
                     card['title']!,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.normal,
-                      color: textColor,
+                    style: GoogleFonts.cairo(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white60,
                     ),
                   ),
                 ],

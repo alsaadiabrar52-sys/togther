@@ -11,10 +11,13 @@ class AuthGuard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(currentUserNotifierProvider);
-    return ValueListenableBuilder<bool>(
-      valueListenable: showWelcomeNotifier,
-      builder: (context, showWelcome, _) {
-        if (user != null) {
+    return ListenableBuilder(
+      listenable: Listenable.merge([showWelcomeNotifier, isGuestNotifier]),
+      builder: (context, _) {
+        final showWelcome = showWelcomeNotifier.value;
+        final isGuest = isGuestNotifier.value;
+
+        if (user != null || isGuest) {
           return HomePage(showWelcome: showWelcome);
         }
         return const LoginScreen();

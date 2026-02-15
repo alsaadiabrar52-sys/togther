@@ -36,7 +36,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Widget build(BuildContext context) {
     final isLight = Theme.of(context).brightness == Brightness.light;
     return Scaffold(
-      backgroundColor: isLight ? const Color(0xFFFDF7F5) : Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: isLight
+          ? const Color(0xFFFDF7F5)
+          : Theme.of(context).scaffoldBackgroundColor,
       body: Center(
         child: SingleChildScrollView(
           child: Column(
@@ -46,9 +48,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   IconButton(
-                    icon: Icon(Icons.brightness_6, color: Theme.of(context).iconTheme.color),
+                    icon: Icon(
+                      Icons.brightness_6,
+                      color: Theme.of(context).iconTheme.color,
+                    ),
                     onPressed: () {
-                      themeNotifier.value = themeNotifier.value == ThemeMode.light
+                      themeNotifier.value =
+                          themeNotifier.value == ThemeMode.light
                           ? ThemeMode.dark
                           : ThemeMode.light;
                     },
@@ -100,7 +106,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               child: Container(
                                 padding: const EdgeInsets.all(10),
                                 decoration: BoxDecoration(
-                                  color: _isSignup ? (isLight ? Colors.white : Theme.of(context).cardColor) : Colors.transparent,
+                                  color: _isSignup
+                                      ? (isLight
+                                            ? Colors.white
+                                            : Theme.of(context).cardColor)
+                                      : Colors.transparent,
                                   borderRadius: BorderRadius.circular(20),
                                 ),
                                 child: Center(
@@ -109,8 +119,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                     child: Text(
                                       "حساب جديد",
                                       style: TextStyle(
-                                        color: _isSignup ? Theme.of(context).textTheme.bodyLarge?.color : Colors.grey,
-                                        fontWeight: _isSignup ? FontWeight.bold : FontWeight.normal,
+                                        color: _isSignup
+                                            ? Theme.of(
+                                                context,
+                                              ).textTheme.bodyLarge?.color
+                                            : Colors.grey,
+                                        fontWeight: _isSignup
+                                            ? FontWeight.bold
+                                            : FontWeight.normal,
                                       ),
                                     ),
                                   ),
@@ -124,7 +140,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               child: Container(
                                 padding: const EdgeInsets.all(10),
                                 decoration: BoxDecoration(
-                                  color: !_isSignup ? (isLight ? Colors.white : Theme.of(context).cardColor) : Colors.transparent,
+                                  color: !_isSignup
+                                      ? (isLight
+                                            ? Colors.white
+                                            : Theme.of(context).cardColor)
+                                      : Colors.transparent,
                                   borderRadius: BorderRadius.circular(20),
                                 ),
                                 child: Center(
@@ -133,8 +153,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                     child: Text(
                                       "تسجيل الدخول",
                                       style: TextStyle(
-                                        color: !_isSignup ? Theme.of(context).textTheme.bodyLarge?.color : Colors.grey,
-                                        fontWeight: !_isSignup ? FontWeight.bold : FontWeight.normal,
+                                        color: !_isSignup
+                                            ? Theme.of(
+                                                context,
+                                              ).textTheme.bodyLarge?.color
+                                            : Colors.grey,
+                                        fontWeight: !_isSignup
+                                            ? FontWeight.bold
+                                            : FontWeight.normal,
                                       ),
                                     ),
                                   ),
@@ -155,10 +181,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           if (_isSignup) ...[
                             const Align(
                               alignment: Alignment.centerRight,
-                              child: Text('الاسم الكامل', style: TextStyle(fontWeight: FontWeight.bold)),
+                              child: Text(
+                                'الاسم الكامل',
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
                             ),
                             const SizedBox(height: 8),
-                            CustomTextfield(hintText: 'الاسم الكامل', controller: _nameCtrl),
+                            CustomTextfield(
+                              hintText: 'الاسم الكامل',
+                              controller: _nameCtrl,
+                            ),
                             const SizedBox(height: 12),
                           ],
 
@@ -170,7 +202,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             ),
                           ),
                           const SizedBox(height: 8),
-                          CustomTextfield(hintText: "example@email.com", controller: _emailCtrl),
+                          CustomTextfield(
+                            hintText: "example@email.com",
+                            controller: _emailCtrl,
+                          ),
 
                           const SizedBox(height: 12),
 
@@ -192,10 +227,17 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             const SizedBox(height: 12),
                             const Align(
                               alignment: Alignment.centerRight,
-                              child: Text('إعادة كلمة المرور', style: TextStyle(fontWeight: FontWeight.bold)),
+                              child: Text(
+                                'إعادة كلمة المرور',
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
                             ),
                             const SizedBox(height: 8),
-                            CustomTextfield(hintText: '********', isPassword: true, controller: _confirmCtrl),
+                            CustomTextfield(
+                              hintText: '********',
+                              isPassword: true,
+                              controller: _confirmCtrl,
+                            ),
                           ],
 
                           const SizedBox(height: 18),
@@ -210,39 +252,87 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               if (_isSignup) {
                                 final name = _nameCtrl.text.trim();
                                 final confirm = _confirmCtrl.text;
-                                if (name.isEmpty || email.isEmpty || pass.isEmpty || confirm.isEmpty) {
-                                  messenger.showSnackBar(const SnackBar(content: Text('يرجى ملء جميع الحقول')));
+                                if (name.isEmpty ||
+                                    email.isEmpty ||
+                                    pass.isEmpty ||
+                                    confirm.isEmpty) {
+                                  messenger.showSnackBar(
+                                    const SnackBar(
+                                      content: Text('يرجى ملء جميع الحقول'),
+                                    ),
+                                  );
                                   return;
                                 }
                                 if (pass != confirm) {
-                                  messenger.showSnackBar(const SnackBar(content: Text('كلمة المرور غير متطابقة')));
+                                  messenger.showSnackBar(
+                                    const SnackBar(
+                                      content: Text('كلمة المرور غير متطابقة'),
+                                    ),
+                                  );
                                   return;
                                 }
-                                final err = await _authRepo.registerUser(name, email, pass);
+                                final err = await _authRepo.registerUser(
+                                  name,
+                                  email,
+                                  pass,
+                                );
                                 if (!mounted) return;
                                 if (err != null) {
-                                  messenger.showSnackBar(SnackBar(content: Text(err)));
+                                  messenger.showSnackBar(
+                                    SnackBar(content: Text(err)),
+                                  );
                                   return;
                                 }
-                                messenger.showSnackBar(const SnackBar(content: Text('تم إنشاء الحساب')));
+                                messenger.showSnackBar(
+                                  const SnackBar(
+                                    content: Text('تم إنشاء الحساب'),
+                                  ),
+                                );
                                 setState(() => _isSignup = false);
                                 return;
                               }
 
                               if (email.isEmpty || pass.isEmpty) {
-                                messenger.showSnackBar(const SnackBar(content: Text('يرجى إدخال البريد وكلمة المرور')));
+                                messenger.showSnackBar(
+                                  const SnackBar(
+                                    content: Text(
+                                      'يرجى إدخال البريد وكلمة المرور',
+                                    ),
+                                  ),
+                                );
                                 return;
                               }
-                              messenger.showSnackBar(const SnackBar(content: Text('جاري التحقق...')));
+                              messenger.showSnackBar(
+                                const SnackBar(content: Text('جاري التحقق...')),
+                              );
                               final ok = await _authRepo.loginUser(email, pass);
                               if (!mounted) return;
                               if (!ok) {
-                                messenger.showSnackBar(const SnackBar(content: Text('بيانات الدخول غير صحيحة')));
+                                messenger.showSnackBar(
+                                  const SnackBar(
+                                    content: Text('بيانات الدخول غير صحيحة'),
+                                  ),
+                                );
                                 return;
                               }
-                              ref.read(currentUserNotifierProvider.notifier).refresh();
+                              ref
+                                  .read(currentUserNotifierProvider.notifier)
+                                  .refresh();
                               showWelcomeNotifier.value = true;
                             },
+                          ),
+                          const SizedBox(height: 12),
+                          TextButton(
+                            onPressed: () {
+                              isGuestNotifier.value = true;
+                            },
+                            child: const Text(
+                              'تخطي وتسجيل الدخول كزائر',
+                              style: TextStyle(
+                                color: Colors.grey,
+                                decoration: TextDecoration.underline,
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -252,7 +342,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               ),
 
               const SizedBox(height: 20),
-              const Center(child: Text('أو', style: TextStyle(color: Colors.grey))),
+              const Center(
+                child: Text('أو', style: TextStyle(color: Colors.grey)),
+              ),
               const SizedBox(height: 12),
 
               socialButton("متابعة مع جوجل", Icons.g_mobiledata, Colors.red),
