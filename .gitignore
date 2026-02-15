@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Miscellaneous
 *.class
 *.log
@@ -46,3 +47,53 @@ analyze_output.txt
 final_analysis.txt
 final_analysis_v2.txt
 lab_final_analysis.txt
+=======
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# Visual Studio Code related
+.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+
+# Web related
+.web_assets/
+
+# Linux related
+cmake-build-*/
+
+# Symbols
+app.*.symbols
+app.*.map.json
+
+# Analysis logs
+analysis_results.txt
+analyze_output.txt
+final_analysis.txt
+final_analysis_v2.txt
+lab_final_analysis.txt
+>>>>>>> 9b42b1615e449baec30908801b4fb8c65e4d857f
